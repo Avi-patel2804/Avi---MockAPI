@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Éphémère | Contemporary Luxury Fashion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0a0a0a',
+                            surface: '#141414',
+                            gray: '#888888',
+                            light: '#f5f5f7',
+                            accent: '#ffffff'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Bodoni Moda"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom luxury scrollbar & selection */
+        ::selection { background: #ffffff; color: #0a0a0a; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #333333; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555555; }
+
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-brand-black text-brand-light font-sans antialiased selection:bg-brand-accent selection:text-brand-black">
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="bg-brand-accent text-brand-black text-xs tracking-[0.2em] uppercase py-2 px-4 text-center font-medium">
+        Complimentary worldwide shipping on orders over $300 &bull; Code: MAISON2025
+    </div>
+
+    <!-- STICKY NAVBAR -->
+    <header id="navbar" class="sticky top-0 z-50 transition-all duration-300 bg-brand-black/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" class="lg:hidden text-brand-light p-2 focus:outline-none" aria-label="Toggle Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16"></path>
+                </svg>
+            </button>
+
+            <!-- Navigation Links (Desktop) -->
+            <nav class="hidden lg:flex items-center space-x-8 text-xs font-medium tracking-[0.15em] uppercase">
+                <a href="#women" class="hover:text-brand-gray transition-colors">Women</a>
+                <a href="#men" class="hover:text-brand-gray transition-colors">Men</a>
+                <a href="#accessories" class="hover:text-brand-gray transition-colors">Accessories</a>
+                <a href="#editorial" class="hover:text-brand-gray transition-colors">Editorial</a>
+                <a href="#story" class="hover:text-brand-gray transition-colors">Maison</a>
+            </nav>
+
+            <!-- Brand Logo -->
+            <a href="#" class="absolute left-1/2 -translate-x-1/2 font-serif text-2xl lg:text-3xl tracking-[0.2em] font-bold uppercase">
+                Maison
+            </a>
+
+            <!-- Action Icons -->
+            <div class="flex items-center space-x-5">
+                <button id="search-btn" class="hover:text-brand-gray transition-colors p-2" aria-label="Search">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </button>
+                <button id="account-btn" class="hidden sm:block hover:text-brand-gray transition-colors p-2" aria-label="Account">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </button>
+                <button id="wishlist-toggle" class="relative hover:text-brand-gray transition-colors p-2" aria-label="Wishlist">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                    <span id="wishlist-badge" class="absolute top-1 right-1 bg-brand-light text-brand-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+                <button id="cart-toggle" class="relative hover:text-brand-gray transition-colors p-2 flex items-center space-x-2" aria-label="Cart">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path>
+                    </svg>
+                    <span id="cart-badge" class="absolute top-1 right-1 bg-brand-light text-brand-black text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION DRAWER -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-brand-black/95 backdrop-blur-xl transform -translate-x-full transition-transform duration-500 flex flex-col justify-between p-8 lg:hidden">
+        <div>
+            <div class="flex justify-between items-center mb-12">
+                <span class="font-serif text-2xl tracking-[0.2em] font-bold">Maison</span>
+                <button id="mobile-menu-close" class="p-2 text-brand-light">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <nav class="flex flex-col space-y-6 text-xl tracking-[0.1em] uppercase font-serif">
+                <a href="#women" class="mobile-link hover:text-brand-gray">Women</a>
+                <a href="#men" class="mobile-link hover:text-brand-gray">Men</a>
+                <a href="#accessories" class="mobile-link hover:text-brand-gray">Accessories</a>
+                <a href="#editorial" class="mobile-link hover:text-brand-gray">Editorial</a>
+                <a href="#story" class="mobile-link hover:text-brand-gray">Maison Story</a>
+            </nav>
+        </div>
+        <div class="border-t border-white/10 pt-6 text-xs text-brand-gray tracking-widest">
+            &copy; 2025 MAISON ÉPHÉMÈRE. ALL RIGHTS RESERVED.
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="relative h-[90vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=2000" alt="Luxury Fashion Campaign" class="w-full h-full object-cover object-center filter grayscale contrast-125 opacity-70 scale-105 transition-transform duration-1000" id="hero-img">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-black via-brand-black/30 to-transparent"></div>
+        </div>
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-6">
+            <span class="inline-block text-xs uppercase tracking-[0.3em] mb-4 text-brand-gray font-semibold" data-aos>Fall / Winter 2025 Collection</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl tracking-tight font-light mb-8" data-aos>The Silhouette of Silence</h1>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4" data-aos>
+                <a href="#new-arrivals" class="w-full sm:w-auto bg-brand-light text-brand-black px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white transition-all transform hover:-translate-y-0.5">Explore Collection</a>
+                <a href="#editorial" class="w-full sm:w-auto border border-white/30 px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white/10 transition-all">View Editorial</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND VALUES TICKER -->
+    <div class="border-y border-white/10 py-6 overflow-hidden bg-brand-surface">
+        <div class="flex whitespace-nowrap animate-marquee space-x-16 text-xs uppercase tracking-[0.25em] text-brand-gray">
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-light"></span> Sustainable Atelier Production</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-light"></span> Handcrafted Italian Silk &amp; Cashmere</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-light"></span> Limited Edition Drops</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-light"></span> Zero-Waste Packaging</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-light"></span> Sustainable Atelier Production</span>
+            <span class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-brand-light"></span> Handcrafted Italian Silk &amp; Cashmere</span>
+        </div>
+    </div>
+
+    <!-- CATEGORY SHOWCASE -->
+    <section class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-xs uppercase tracking-[0.25em] text-brand-gray mb-3 block">Curated Divisions</span>
+            <h2 class="font-serif text-3xl md:text-4xl tracking-wide">The Categories</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <a href="#women" class="group relative h-[500px] overflow-hidden block">
+                <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=1000" alt="Women's Collection" class="w-full h-full object-cover filter grayscale contrast-110 group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-gray block mb-1">01 / Department</span>
+                        <h3 class="font-serif text-2xl">Women's Wear</h3>
+                    </div>
+                    <span class="text-xs uppercase tracking-[0.15em] border-b border-brand-light pb-1 group-hover:border-brand-gray transition-colors">Explore</span>
+                </div>
+            </a>
+            <a href="#men" class="group relative h-[500px] overflow-hidden block">
+                <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=1000" alt="Men's Collection" class="w-full h-full object-cover filter grayscale contrast-110 group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-gray block mb-1">02 / Department</span>
+                        <h3 class="font-serif text-2xl">Men's Tailoring</h3>
+                    </div>
+                    <span class="text-xs uppercase tracking-[0.15em] border-b border-brand-light pb-1 group-hover:border-brand-gray transition-colors">Explore</span>
+                </div>
+            </a>
+            <a href="#accessories" class="group relative h-[500px] overflow-hidden block">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=1000" alt="Accessories" class="w-full h-full object-cover filter grayscale contrast-110 group-hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-brand-black/80 via-transparent to-transparent"></div>
+                <div class="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+                    <div>
+                        <span class="text-xs uppercase tracking-[0.2em] text-brand-gray block mb-1">03 / Department</span>
+                        <h3 class="font-serif text-2xl">Accessories &amp; Leather</h3>
+                    </div>
+                    <span class="text-xs uppercase tracking-[0.15em] border-b border-brand-light pb-1 group-hover:border-brand-gray transition-colors">Explore</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- PRODUCT CATALOG SECTION (NEW ARRIVALS / BEST SELLERS) -->
+    <section id="new-arrivals" class="py-24 max-w-7xl mx-auto px-6 border-t border-white/10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+            <div>
+                <span class="text-xs uppercase tracking-[0.25em] text-brand-gray mb-3 block">Autumn Releases</span>
+                <h2 class="font-serif text-3xl md:text-4xl tracking-wide">New Arrivals &amp; Best Sellers</h2>
+            </div>
+            <!-- Filter Tabs -->
+            <div class="flex space-x-6 mt-6 md:mt-0 text-xs uppercase tracking-[0.15em] font-medium">
+                <button class="filter-btn text-brand-light border-b border-brand-light pb-1" data-filter="all">All</button>
+                <button class="filter-btn text-brand-gray hover:text-brand-light transition-colors pb-1" data-filter="women">Women</button>
+                <button class="filter-btn text-brand-gray hover:text-brand-light transition-colors pb-1" data-filter="men">Men</button>
+                <button class="filter-btn text-brand-gray hover:text-brand-light transition-colors pb-1" data-filter="accessories">Accessories</button>
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-12">
+            <!-- Dynamic Products Injected via JS -->
+        </div>
+    </section>
+
+    <!-- PROMOTIONAL BANNER -->
+    <section class="py-24 relative overflow-hidden bg-brand-surface border-y border-white/10">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+                <span class="text-xs uppercase tracking-[0.3em] text-brand-gray">Limited Capsule</span>
+                <h2 class="font-serif text-4xl lg:text-5xl tracking-tight leading-tight">The Cashmere Trench Coat</h2>
+                <p class="text-brand-gray text-sm leading-relaxed max-w-lg">
+                    Meticulously tailored from double-faced Mongolian cashmere. Designed with clean architectural lines, horn buttons, and an unlined drape for effortless transitional layering.
+                </p>
+                <div class="pt-4">
+                    <button onclick="quickAddDirect('prod-1')" class="bg-brand-light text-brand-black px-8 py-4 text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white transition-all">
+                        Acquire Piece &bull; $890
+                    </button>
+                </div>
+            </div>
+            <div class="relative h-[450px] overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=1000" alt="Cashmere Trench Coat" class="w-full h-full object-cover filter grayscale contrast-125">
+            </div>
+        </div>
+    </section>
+
+    <!-- BRAND STORY SECTION -->
+    <section id="story" class="py-32 max-w-5xl mx-auto px-6 text-center">
+        <span class="text-xs uppercase tracking-[0.3em] text-brand-gray mb-4 block">Our Philosophy</span>
+        <h2 class="font-serif text-3xl md:text-5xl tracking-wide leading-tight mb-8">
+            &ldquo;Fashion is ephemeral, but style is an enduring architectural dialogue between garment and form.&rdquo;
+        </h2>
+        <p class="text-brand-gray text-base leading-relaxed max-w-2xl mx-auto mb-12">
+            Founded in Milan and crafted across ethical European ateliers, Maison Éphémère rejects seasonal excess in favor of permanent modular wardrobes built with uncompromising material integrity.
+        </p>
+        <div class="grid grid-cols-3 gap-8 pt-12 border-t border-white/10 max-w-3xl mx-auto text-center">
+            <div>
+                <div class="font-serif text-3xl md:text-4xl font-light mb-1">100%</div>
+                <div class="text-xs uppercase tracking-[0.15em] text-brand-gray">Organic Fibers</div>
+            </div>
+            <div>
+                <div class="font-serif text-3xl md:text-4xl font-light mb-1">04</div>
+                <div class="text-xs uppercase tracking-[0.15em] text-brand-gray">Global Flagships</div>
+            </div>
+            <div>
+                <div class="font-serif text-3xl md:text-4xl font-light mb-1">Zero</div>
+                <div class="text-xs uppercase tracking-[0.15em] text-brand-gray">Plastic Packaging</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDITORIAL LOOKBOOK GRID -->
+    <section id="editorial" class="py-24 bg-brand-surface border-t border-white/15">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs uppercase tracking-[0.25em] text-brand-gray mb-3 block">Visual Essay</span>
+                <h2 class="font-serif text-3xl md:text-4xl tracking-wide">Editorial Lookbook</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="relative h-[600px] overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=1000" alt="Editorial 1" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
+                    <div class="absolute bottom-6 left-6 text-xs uppercase tracking-[0.2em]">Look 01 &bull; Minimalist Wool</div>
+                </div>
+                <div class="relative h-[600px] overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&q=80&w=1000" alt="Editorial 2" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
+                    <div class="absolute bottom-6 left-6 text-xs uppercase tracking-[0.2em]">Look 02 &bull; Monochromatic Silk</div>
+                </div>
+                <div class="relative h-[600px] overflow-hidden group">
+                    <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&q=80&w=1000" alt="Editorial 3" class="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-black/30 group-hover:bg-black/10 transition-colors"></div>
+                    <div class="absolute bottom-6 left-6 text-xs uppercase tracking-[0.2em]">Look 03 &bull; Structured Tailoring</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SUBSCRIPTION -->
+    <section class="py-24 max-w-3xl mx-auto px-6 text-center">
+        <span class="text-xs uppercase tracking-[0.3em] text-brand-gray mb-3 block">Private Access</span>
+        <h2 class="font-serif text-3xl md:text-4xl tracking-wide mb-4">Join the Inner Circle</h2>
+        <p class="text-brand-gray text-sm mb-8">
+            Receive invitations to private digital sample sales, seasonal lookbooks, and atelier updates.
+        </p>
+        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input type="email" required placeholder="Enter your email address" class="bg-brand-surface border border-white/20 px-4 py-3.5 text-xs text-brand-light placeholder:text-brand-gray focus:outline-none focus:border-white flex-grow">
+            <button type="submit" class="bg-brand-light text-brand-black px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.15em] hover:bg-white transition-colors">Subscribe</button>
+        </form>
+        <p id="newsletter-success" class="text-xs text-brand-gray mt-4 hidden">Thank you for subscribing to our private journal.</p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-surface border-t border-white/10 pt-16 pb-12 text-xs text-brand-gray">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div class="space-y-4">
+                <span class="font-serif text-xl tracking-[0.2em] font-bold text-brand-light uppercase">Maison</span>
+                <p class="leading-relaxed">Contemporary luxury fashion engineered for timeless elegance and sustainable longevity.</p>
+            </div>
+            <div>
+                <h4 class="text-brand-light uppercase tracking-[0.15em] font-semibold mb-4">Client Service</h4>
+                <ul class="space-y-2.5">
+                    <li><a href="#" class="hover:text-brand-light transition-colors">Shipping &amp; Delivery</a></li>
+                    <li><a href="#" class="hover:text-brand-light transition-colors">Returns &amp; Exchanges</a></li>
+                    <li><a href="#" class="hover:text-brand-light transition-colors">Atelier Care Guide</a></li>
+                    <li><a href="#" class="hover:text-brand-light transition-colors">Track Order</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-brand-light uppercase tracking-[0.15em] font-semibold mb-4">The House</h4>
+                <ul class="space-y-2.5">
+                    <li><a href="#story" class="hover:text-brand-light transition-colors">Our Heritage</a></li>
+                    <li><a href="#editorial" class="hover:text-brand-light transition-colors">Sustainability</a></li>
+                    <li><a href="#" class="hover:text-brand-light transition-colors">Careers</a></li>
+                    <li><a href="#" class="hover:text-brand-light transition-colors">Press Inquiries</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-brand-light uppercase tracking-[0.15em] font-semibold mb-4">Flagships</h4>
+                <p class="leading-relaxed mb-4">Via Monte Napoleone 8, Milan<br>Rue Saint-Honoré 214, Paris<br>New Bond Street 45, London</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="hover:text-brand-light transition-colors">Instagram</a>
+                    <a href="#" class="hover:text-brand-light transition-colors">Vogue</a>
+                    <a href="#" class="hover:text-brand-light transition-colors">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p>&copy; 2025 Maison Éphémère S.p.A. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0">
+                <a href="#" class="hover:text-brand-light transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-brand-light transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-brand-light transition-colors">Cookie Settings</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SLIDE-OUT CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-brand-surface border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <h3 class="font-serif text-lg tracking-wide">Shopping Cart (<span id="cart-count-title">0</span>)</h3>
+            <button id="cart-close" class="p-2 text-brand-gray hover:text-brand-light">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto p-6 space-y-6">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="p-6 border-t border-white/10 bg-brand-black">
+            <div class="flex justify-between items-center mb-4 text-sm">
+                <span class="text-brand-gray uppercase tracking-widest text-xs">Subtotal</span>
+                <span id="cart-subtotal" class="font-serif text-lg">$0.00</span>
+            </div>
+            <p class="text-[11px] text-brand-gray mb-6">Taxes and shipping calculated at checkout.</p>
+            <button onclick="handleCheckout()" class="w-full bg-brand-light text-brand-black py-4 text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white transition-all">
+                Proceed to Secure Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- SLIDE-OUT WISHLIST DRAWER -->
+    <div id="wishlist-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-brand-surface border-l border-white/10 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-white/10 flex items-center justify-between">
+            <h3 class="font-serif text-lg tracking-wide">Saved Wishlist (<span id="wishlist-count-title">0</span>)</h3>
+            <button id="wishlist-close" class="p-2 text-brand-gray hover:text-brand-light">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div id="wishlist-items" class="flex-grow overflow-y-auto p-6 space-y-6">
+            <!-- Wishlist items injected here -->
+        </div>
+    </div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div id="quickview-content" class="bg-brand-surface border border-white/25 max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 relative transform scale-95 transition-transform duration-300">
+            <button id="quickview-close" class="absolute top-4 right-4 z-10 p-2 text-brand-gray hover:text-brand-light">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <div class="h-[400px] md:h-[550px]">
+                <img id="qv-img" src="" alt="Product Preview" class="w-full h-full object-cover filter grayscale contrast-125">
+            </div>
+            <div class="p-8 flex flex-col justify-between">
+                <div>
+                    <span id="qv-cat" class="text-xs uppercase tracking-[0.2em] text-brand-gray block mb-2"></span>
+                    <h3 id="qv-name" class="font-serif text-2xl md:text-3xl mb-4"></h3>
+                    <div id="qv-price" class="font-serif text-xl mb-6"></div>
+                    <p id="qv-desc" class="text-xs text-brand-gray leading-relaxed mb-6"></p>
+                    <div class="mb-6">
+                        <span class="text-xs uppercase tracking-widest text-brand-gray block mb-2">Select Size</span>
+                        <div class="flex space-x-3">
+                            <button class="size-btn border border-white/20 w-10 h-10 text-xs flex items-center justify-center hover:border-white transition-colors">S</button>
+                            <button class="size-btn border border-white/20 w-10 h-10 text-xs flex items-center justify-center hover:border-white transition-colors">M</button>
+                            <button class="size-btn border border-white/20 w-10 h-10 text-xs flex items-center justify-center hover:border-white transition-colors">L</button>
+                            <button class="size-btn border border-white/20 w-10 h-10 text-xs flex items-center justify-center hover:border-white transition-colors">XL</button>
+                        </div>
+                    </div>
+                </div>
+                <button id="qv-add-btn" class="bg-brand-light text-brand-black py-4 text-xs font-semibold uppercase tracking-[0.2em] hover:bg-white transition-all">
+                    Add to Cart
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SEARCH MODAL -->
+    <div id="search-modal" class="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col p-6 lg:p-20 opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="flex justify-end mb-12">
+            <button id="search-close" class="p-2 text-brand-light">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+        <div class="max-w-3xl mx-auto w-full">
+            <input type="text" id="search-input" placeholder="Search collections, items, materials..." class="w-full bg-transparent border-b border-white/30 pb-4 text-2xl lg:text-4xl font-serif placeholder:text-brand-gray/50 focus:outline-none focus:border-white">
+            <div id="search-results" class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <!-- Search live results -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50 bg-brand-light text-brand-black px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] shadow-2xl transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+        Notification message
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION -->
+    <script>
+        // Product Database
+        const products = [
+            {
+                id: 'prod-1',
+                name: 'Double-Face Cashmere Trench',
+                category: 'women',
+                price: 890,
+                originalPrice: 1100,
+                badge: 'New',
+                image: 'https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=800',
+                description: 'Tailored from the finest Mongolian cashmere with an unstructured silhouette and horn buttons.'
+            },
+            {
+                id: 'prod-2',
+                name: 'Oversized Silk Poplin Shirt',
+                category: 'women',
+                price: 240,
+                originalPrice: null,
+                badge: 'Best Seller',
+                image: 'https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&q=80&w=800',
+                description: 'Crisp organic mulberry silk featuring dropped shoulders and mother-of-pearl hardware.'
+            },
+            {
+                id: 'prod-3',
+                name: 'Structured Wool Blazer',
+                category: 'men',
+                price: 650,
+                originalPrice: 780,
+                badge: 'Limited',
+                image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=800',
+                description: 'Expertly constructed in Italy with peak lapels and a semi-canvas chest piece.'
+            },
+            {
+                id: 'prod-4',
+                name: 'Pleated Wool Trousers',
+                category: 'men',
+                price: 320,
+                originalPrice: null,
+                badge: 'New',
+                image: 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&q=80&w=800',
+                description: 'High-waisted wide-leg trousers crafted from breathable tropical wool.'
+            },
+            {
+                id: 'prod-5',
+                name: 'Leather Tote Bag in Noir',
+                category: 'accessories',
+                price: 480,
+                originalPrice: null,
+                badge: 'Best Seller',
+                image: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=800',
+                description: 'Minimalist structured tote handcrafted from full-grain calfskin leather.'
+            },
+            {
+                id: 'prod-6',
+                name: 'Merino Wool Turtleneck',
+                category: 'men',
+                price: 290,
+                originalPrice: 350,
+                badge: 'Sale',
+                image: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&q=80&w=800',
+                description: 'Ultra-fine extra-fine merino wool offering seamless comfort and warmth.'
+            },
+            {
+                id: 'prod-7',
+                name: 'Silk Georgette Midi Dress',
+                category: 'women',
+                price: 540,
+                originalPrice: null,
+                badge: 'New',
+                image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&q=80&w=800',
+                description: 'Fluid silk georgette with delicate pleating and a bias-cut drape.'
+            },
+            {
+                id: 'prod-8',
+                name: 'Minimalist Gold Cuff',
+                category: 'accessories',
+                price: 190,
+                originalPrice: null,
+                badge: 'New',
+                image: 'https://images.unsplash.com/photo-1611591475871-29ee8bd3fef7?auto=format&fit=crop&q=80&w=800',
+                description: 'Hand-polished 18k gold-plated brass cuff with organic sculptural contours.'
+            }
+        ];
+
+        // App State
+        let cart = JSON.parse(localStorage.getItem('maison_cart')) || [];
+        let wishlist = JSON.parse(localStorage.getItem('maison_wishlist')) || [];
+        let currentFilter = 'all';
+        let activeQuickViewId = null;
+
+        // DOM Elements
+        const productGrid = document.getElementById('product-grid');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const wishlistDrawer = document.getElementById('wishlist-drawer');
+        const searchModal = document.getElementById('search-modal');
+        const quickviewModal = document.getElementById('quickview-modal');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const toast = document.getElementById('toast');
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(currentFilter);
+            updateBadges();
+            setupEventListeners();
+            setupGSAP();
+        });
+
+        // Render Products
+        function renderProducts(filter) {
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+            productGrid.innerHTML = filtered.map(p => {
+                const isWishlisted = wishlist.some(item => item.id === p.id);
+                return `
+                    <div class="group cursor-pointer">
+                        <div class="relative h-[420px] overflow-hidden bg-brand-surface mb-4">
+                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover filter grayscale contrast-110 group-hover:scale-105 transition-transform duration-700">
+                            ${p.badge ? `<span class="absolute top-3 left-3 bg-brand-black text-brand-light text-[10px] uppercase tracking-widest px-2.5 py-1 border border-white/20">${p.badge}</span>` : ''}
+                            <button onclick="toggleWishlist('${p.id}')" class="absolute top-3 right-3 p-2 bg-brand-black/60 backdrop-blur-sm text-brand-light rounded-full hover:bg-brand-black transition-colors">
+                                <svg class="w-4 h-4" fill="${isWishlisted ? 'currentColor' : 'none'}" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                                </svg>
+                            </button>
+                            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-brand-black/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex gap-2">
+                                <button onclick="openQuickView('${p.id}')" class="flex-1 bg-brand-surface text-brand-light py-2.5 text-[11px] font-semibold uppercase tracking-widest hover:bg-brand-light hover:text-brand-black transition-colors">Quick View</button>
+                                <button onclick="addToCart('${p.id}')" class="flex-1 bg-brand-light text-brand-black py-2.5 text-[11px] font-semibold uppercase tracking-widest hover:bg-white transition-colors">Add</button>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <span class="text-[11px] text-brand-gray uppercase tracking-widest block mb-1">${p.category}</span>
+                                <h4 class="font-serif text-base font-medium group-hover:text-brand-gray transition-colors">${p.name}</h4>
+                            </div>
+                            <div class="text-right">
+                                <span class="font-serif text-base">$${p.price}</span>
+                                ${p.originalPrice ? `<span class="block text-xs text-brand-gray line-through">$${p.originalPrice}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Event Listeners Setup
+        function setupEventListeners() {
+            // Filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.className = 'filter-btn text-brand-gray hover:text-brand-light transition-colors pb-1');
+                    e.target.className = 'filter-btn text-brand-light border-b border-brand-light pb-1';
+                    currentFilter = e.target.getAttribute('data-filter');
+                    renderProducts(currentFilter);
+                });
+            });
+
+            // Drawers toggles
+            document.getElementById('cart-toggle').addEventListener('click', () => toggleDrawer('cart', true));
+            document.getElementById('cart-close').addEventListener('click', () => toggleDrawer('cart', false));
+            document.getElementById('wishlist-toggle').addEventListener('click', () => toggleDrawer('wishlist', true));
+            document.getElementById('wishlist-close').addEventListener('click', () => toggleDrawer('wishlist', false));
+
+            // Search modal
+            document.getElementById('search-btn').addEventListener('click', () => {
+                searchModal.classList.remove('opacity-0', 'pointer-events-none');
+                document.getElementById('search-input').focus();
+            });
+            document.getElementById('search-close').addEventListener('click', () => {
+                searchModal.classList.add('opacity-0', 'pointer-events-none');
+            });
+            document.getElementById('search-input').addEventListener('input', (e) => handleSearch(e.target.value));
+
+            // Mobile menu
+            document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+                mobileMenu.classList.remove('-translate-x-full');
+            });
+            document.getElementById('mobile-menu-close').addEventListener('click', () => {
+                mobileMenu.classList.add('-translate-x-full');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('-translate-x-full'));
+            });
+
+            // Quick view close
+            document.getElementById('quickview-close').addEventListener('click', closeQuickView);
+            quickviewModal.addEventListener('click', (e) => {
+                if (e.target === quickviewModal) closeQuickView();
+            });
+
+            // Newsletter
+            document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                document.getElementById('newsletter-success').classList.remove('hidden');
+                e.target.reset();
+                showToast('Subscribed successfully');
+            });
+        }
+
+        // Drawer Handlers
+        function toggleDrawer(type, open) {
+            const drawer = type === 'cart' ? cartDrawer : wishlistDrawer;
+            if (open) {
+                drawer.classList.remove('translate-x-full');
+                if (type === 'cart') renderCartItems();
+                if (type === 'wishlist') renderWishlistItems();
+            } else {
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // Cart Functions
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const existing = cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            saveAndRefresh();
+            showToast(`Added ${product.name} to cart`);
+        }
+
+        function quickAddDirect(id) {
+            addToCart(id);
+            toggleDrawer('cart', true);
+        }
+
+        function updateCartQty(id, delta) {
+            const item = cart.find(i => i.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => i.id !== id);
+                }
+                saveAndRefresh();
+            }
+        }
+
+        function renderCartItems() {
+            const container = document.getElementById('cart-items');
+            document.getElementById('cart-count-title').innerText = cart.reduce((acc, i) => acc + i.qty, 0);
+            
+            if (cart.length === 0) {
+                container.innerHTML = `<p class="text-xs text-brand-gray text-center py-12">Your shopping bag is currently empty.</p>`;
+                document.getElementById('cart-subtotal').innerText = '$0.00';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                subtotal += item.price * item.qty;
+                return `
+                    <div class="flex gap-4 items-center border-b border-white/10 pb-4">
+                        <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover filter grayscale">
+                        <div class="flex-grow">
+                            <h5 class="font-serif text-sm mb-1">${item.name}</h5>
+                            <p class="text-xs text-brand-gray mb-3">$${item.price}</p>
+                            <div class="flex items-center space-x-3">
+                                <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 border border-white/20 flex items-center justify-center text-xs hover:border-white">-</button>
+                                <span class="text-xs">${item.qty}</span>
+                                <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 border border-white/20 flex items-center justify-center text-xs hover:border-white">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart('${item.id}')" class="text-brand-gray hover:text-brand-light p-1">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('cart-subtotal').innerText = `$${subtotal.toLocaleString()}`;
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(i => i.id !== id);
+            saveAndRefresh();
+            showToast('Item removed from cart');
+        }
+
+        // Wishlist Functions
+        function toggleWishlist(id) {
+            const product = products.find(p => p.id === id);
+            const index = wishlist.findIndex(i => i.id === id);
+            if (index > -1) {
+                wishlist.splice(index, 1);
+                showToast(`Removed from wishlist`);
+            } else {
+                wishlist.push(product);
+                showToast(`Saved to wishlist`);
+            }
+            saveAndRefresh();
+            renderProducts(currentFilter);
+        }
+
+        function renderWishlistItems() {
+            const container = document.getElementById('wishlist-items');
+            document.getElementById('wishlist-count-title').innerText = wishlist.length;
+            
+            if (wishlist.length === 0) {
+                container.innerHTML = `<p class="text-xs text-brand-gray text-center py-12">Your wishlist is currently empty.</p>`;
+                return;
+            }
+
+            container.innerHTML = wishlist.map(item => `
+                <div class="flex gap-4 items-center border-b border-white/10 pb-4">
+                    <img src="${item.image}" alt="${item.name}" class="w-20 h-24 object-cover filter grayscale">
+                    <div class="flex-grow">
+                        <h5 class="font-serif text-sm mb-1">${item.name}</h5>
+                        <p class="text-xs text-brand-gray mb-3">$${item.price}</p>
+                        <button onclick="addToCart('${item.id}'); toggleWishlist('${item.id}'); toggleDrawer('wishlist', false); toggleDrawer('cart', true);" class="text-[10px] uppercase tracking-widest border-b border-brand-light pb-0.5 hover:text-brand-gray">Move to Cart</button>
+                    </div>
+                    <button onclick="toggleWishlist('${item.id}')" class="text-brand-gray hover:text-brand-light p-1">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Quick View Modal Functions
+        function openQuickView(id) {
+            const p = products.find(item => item.id === id);
+            activeQuickViewId = id;
+            document.getElementById('qv-img').src = p.image;
+            document.getElementById('qv-cat').innerText = p.category;
+            document.getElementById('qv-name').innerText = p.name;
+            document.getElementById('qv-price').innerText = `$${p.price}`;
+            document.getElementById('qv-desc').innerText = p.description;
+            
+            document.getElementById('qv-add-btn').onclick = () => {
+                addToCart(p.id);
+                closeQuickView();
+                toggleDrawer('cart', true);
+            };
+
+            quickviewModal.classList.remove('opacity-0', 'pointer-events-none');
+            document.getElementById('quickview-content').classList.remove('scale-95');
+        }
+
+        function closeQuickView() {
+            quickviewModal.classList.add('opacity-0', 'pointer-events-none');
+            document.getElementById('quickview-content').classList.add('scale-95');
+        }
+
+        // Search Live Filter
+        function handleSearch(query) {
+            const container = document.getElementById('search-results');
+            if (!query.trim()) {
+                container.innerHTML = '';
+                return;
+            }
+            const results = products.filter(p => p.name.toLowerCase().includes(query.toLowerCase()) || p.category.toLowerCase().includes(query.toLowerCase()));
+            container.innerHTML = results.map(p => `
+                <div onclick="searchModal.classList.add('opacity-0', 'pointer-events-none'); openQuickView('${p.id}');" class="cursor-pointer group">
+                    <img src="${p.image}" alt="${p.name}" class="w-full h-48 object-cover filter grayscale mb-2 group-hover:contrast-125 transition-all">
+                    <h5 class="font-serif text-sm">${p.name}</h5>
+                    <p class="text-xs text-brand-gray">$${p.price}</p>
+                </div>
+            `).join('');
+        }
+
+        // Checkout Mock
+        function handleCheckout() {
+            if (cart.length === 0) return;
+            showToast('Redirecting to secure gateway...');
+            setTimeout(() => {
+                cart = [];
+                saveAndRefresh();
+                toggleDrawer('cart', false);
+                showToast('Order successfully placed. Thank you.');
+            }, 1500);
+        }
+
+        // Persistence & UI Sync
+        function saveAndRefresh() {
+            localStorage.setItem('maison_cart', JSON.stringify(cart));
+            localStorage.setItem('maison_wishlist', JSON.stringify(wishlist));
+            updateBadges();
+            if (!cartDrawer.classList.contains('translate-x-full')) renderCartItems();
+            if (!wishlistDrawer.classList.contains('translate-x-full')) renderWishlistItems();
+        }
+
+        function updateBadges() {
+            const cartTotal = cart.reduce((acc, i) => acc + i.qty, 0);
+            const cartBadge = document.getElementById('cart-badge');
+            if (cartTotal > 0) {
+                cartBadge.innerText = cartTotal;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+
+            const wishlistBadge = document.getElementById('wishlist-badge');
+            if (wishlist.length > 0) {
+                wishlistBadge.innerText = wishlist.length;
+                wishlistBadge.classList.remove('hidden');
+            } else {
+                wishlistBadge.classList.add('hidden');
+            }
+        }
+
+        // Toast Notification System
+        function showToast(msg) {
+            toast.innerText = msg;
+            toast.classList.remove('translate-y-16', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-16', 'opacity-0');
+            }, 2500);
+        }
+
+        // GSAP Animations Setup
+        function setupGSAP() {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Hero entrance animation
+            gsap.from('#hero-img', {
+                scale: 1.15,
+                duration: 1.5,
+                ease: 'power2.out'
+            });
+
+            // Fade up elements
+            gsap.utils.toArray('[data-aos]').forEach(el => {
+                gsap.from(el, {
+                    y: 30,
+                    opacity: 0,
+                    duration: 1,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: el,
+                        start: 'top 85%'
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
